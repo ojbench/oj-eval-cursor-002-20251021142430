@@ -14,12 +14,22 @@
 #include <cstring>
 #include <iostream>
 #include <vector>
+#include <string>
 
 // 请不要使用 using namespace std;
 
 namespace sjtu {
 class int2048 {
-  // todo
+  // Internal representation: base 10^4 little-endian
+private:
+  std::vector<int> digits; // least-significant limb first, each in [0, 9999]
+  bool negative{false};
+
+  void trim_leading_zeroes();
+  int compare_abs(const int2048 &) const;
+  int2048 &add_abs(const int2048 &);
+  int2048 &sub_abs(const int2048 &);
+
 public:
   // 构造函数
   int2048();
